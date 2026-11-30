@@ -470,7 +470,7 @@
 </footer>
 
 <dialog id="profileEditDialog" style="border:0;border-radius:18px;padding:24px;max-width:620px;width:calc(100% - 32px)">
-  <form id="profileEditForm" method="POST" action="danusu_php_backend/actions/profile-update.php">
+  <form id="profileEditForm" method="POST" action="actions/profile-update.php">
     <h2>Edit Profil</h2>
     <input type="hidden" name="csrf" id="profileCsrf">
     <div class="row g-3">
@@ -540,7 +540,7 @@
 (async () => {
   const esc = (value) => String(value ?? '').replace(/[&<>\'\"]]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
   try {
-    const response = await fetch('danusu_php_backend/api-profile.php', { credentials: 'same-origin' });
+    const response = await fetch('api-profile.php', { credentials: 'same-origin' });
     if (!response.ok) return;
     const data = await response.json();
     const profile = data.profile;
@@ -569,7 +569,7 @@
 <script>
 (async () => {
   try {
-    const authResponse = await fetch('danusu_php_backend/auth-status.php', {credentials:'same-origin'});
+    const authResponse = await fetch('auth-status.php', {credentials:'same-origin'});
     if (authResponse.ok) {
       const auth = await authResponse.json();
       document.getElementById('profileCsrf').value = auth.csrf || '';

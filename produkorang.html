@@ -375,7 +375,7 @@
     return;
   }
 
-  fetch(`danusu_php_backend/api-product.php?id=${encodeURIComponent(id)}`, { headers: { Accept: 'application/json' } })
+  fetch(`api-product.php?id=${encodeURIComponent(id)}`, { headers: { Accept: 'application/json' } })
     .then(async (response) => {
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Produk tidak dapat dimuat.');

@@ -501,7 +501,7 @@
     return;
   }
 
-  fetch(`danusu_php_backend/api-public-profile.php?id=${encodeURIComponent(id)}`, { headers: { Accept: 'application/json' } })
+  fetch(`api-public-profile.php?id=${encodeURIComponent(id)}`, { headers: { Accept: 'application/json' } })
     .then(async (response) => {
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Profil tidak dapat dimuat.');

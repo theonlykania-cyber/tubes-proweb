@@ -493,7 +493,7 @@
         </div>
       </form>
 
-      <form class="product-delete-form form-actions" action="danusu_php_backend/actions/product-delete.php" method="POST" hidden>
+      <form class="product-delete-form form-actions" action="actions/product-delete.php" method="POST" hidden>
         <input type="hidden" name="id" value="">
         <input type="hidden" name="csrf" value="">
         <button type="submit" class="btn-delete">Hapus Produk</button>
@@ -544,11 +544,11 @@
   const id = params.get('id');
   if (!id) return;
   const form = document.querySelector('.product-form');
-  form.action = 'danusu_php_backend/actions/product-update.php';
+  form.action = 'actions/product-update.php';
   let idInput = form.querySelector('[name="id"]');
   if (!idInput) { idInput = document.createElement('input'); idInput.type='hidden'; idInput.name='id'; form.appendChild(idInput); }
   idInput.value = id;
-  const response = await fetch(`danusu_php_backend/api-product.php?id=${encodeURIComponent(id)}`, {credentials:'same-origin'});
+  const response = await fetch(`api-product.php?id=${encodeURIComponent(id)}`, {credentials:'same-origin'});
   if (!response.ok) return;
   const {product} = await response.json();
   form.elements.nama_produk.value = product.nama_produk || '';
