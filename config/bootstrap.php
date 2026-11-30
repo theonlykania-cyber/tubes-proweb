@@ -2,8 +2,20 @@
 if(session_status()!==PHP_SESSION_ACTIVE)session_start(); require_once __DIR__.'/database.php';
 function e($x){return htmlspecialchars((string)$x,ENT_QUOTES,'UTF-8');}
 function me(){return $_SESSION['user']??null;}
-function auth(){if(!me()){header('Location: login.html');exit;}}
-function redirect($path){header('Location: '.$path);exit;}
+function project_url($path){
+  $script=str_replace('\\','/',$_SERVER['SCRIPT_NAME']??'/');
+  $dir=rtrim(dirname($script),'/.');
+  if(preg_match('~/(actions|config)$~',$dir)) $dir=dirname($dir);
+  if($dir===''||$dir==='.') $dir='';
+
+  $path=str_replace('\\','/',(string)$path);
+  while(str_starts_with($path,'../')) $path=substr($path,3);
+  $path=ltrim($path,'/');
+
+  return ($dir?$dir:'').'/'.$path;
+}
+function auth(){if(!me()){header('Location: '.project_url('login.html'));exit;}}
+function redirect($path){header('Location: '.project_url($path));exit;}
 function flash($m,$t='success'){$_SESSION['flash']=[$m,$t];}
 function flashes(){if(isset($_SESSION['flash'])){[$m,$t]=$_SESSION['flash'];echo '<div class="alert '.e($t).'">'.e($m).'</div>';unset($_SESSION['flash']);}}
 function token(){return $_SESSION['csrf']??=bin2hex(random_bytes(32));}
