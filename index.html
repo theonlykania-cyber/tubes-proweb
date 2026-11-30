@@ -315,12 +315,16 @@
             color: #FFFFFF;
 
             width: fit-content;
+            min-height: 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             padding: 7px 16px;
             border: 0;
             border-radius: 7px;
             font-size: 0.85rem;
             font-weight: 600;
-            margin-top: auto;
+            margin: 0;
             align-self: flex-start;
             transition: background-color 0.2s ease, transform 0.15s ease;
         }
@@ -524,6 +528,14 @@
             }
         }
 
+        .product-actions {
+            margin-top: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
     </style>
 <link rel="stylesheet" href="site.css">
 <script src="site.js" defer></script>
@@ -666,8 +678,10 @@
                                     <span class="seller-icon" aria-hidden="true">●</span>
                                     <span><span class="seller-name d-block">${esc(product.nama)}</span><span class="seller-faculty d-block">${esc(product.fakultas || "")}${product.prodi ? ` - ${esc(product.prodi)}` : ""}</span></span>
                                 </a>
-                                <a href="produkorang.html?id=${encodeURIComponent(product.id)}" class="btn btn-primary contact-button">Detail Produk</a>
-                                ${whatsapp ? `<a href="https://wa.me/${encodeURIComponent(whatsapp)}" target="_blank" rel="noopener" class="btn btn-primary contact-button">Hubungi Penjual</a>` : ""}
+                                <div class="product-actions">
+                                    <a href="produkorang.html?id=${encodeURIComponent(product.id)}" class="btn btn-primary contact-button">Detail Produk</a>
+                                    ${whatsapp ? `<a href="https://wa.me/${encodeURIComponent(whatsapp)}" target="_blank" rel="noopener" class="btn btn-primary contact-button">Hubungi Penjual</a>` : ""}
+                                </div>
                             </div>`;
                         productContainer.appendChild(card);
                     });
