@@ -552,6 +552,21 @@
                   }
                 });
         });
+
+        const productContainer = document.getElementById('myProductContainer');
+        productContainer.addEventListener('click', (event) => {
+            const card = event.target.closest('.card[data-href]');
+            if (!card || event.target.closest('a, button')) return;
+            window.location.href = card.getAttribute('data-href');
+        });
+        productContainer.addEventListener('keydown', (event) => {
+            const card = event.target.closest('.card[data-href]');
+            if (!card || event.target.closest('a, button')) return;
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                window.location.href = card.getAttribute('data-href');
+            }
+        });
     });
 </script>
 <script>
@@ -588,7 +603,7 @@
     if (!data.products.length) container.innerHTML = '<p class="col-12">Belum ada produk yang ditampilkan.</p>';
     data.products.forEach(product => {
       const col = document.createElement('div'); col.className = 'col-12 col-md-6';
-      col.innerHTML = `<div class="card h-100"><img src="${esc(product.gambar_produk || '')}" class="card-img-top" alt="Foto ${esc(product.nama_produk)}"><div class="card-body"><h5 class="card-title">${esc(product.nama_produk)} <small>${esc(statusLabels[product.status_produk] || '')}</small></h5><p class="card-text">${esc(product.deskripsi_produk)}</p><a href="edit.html?id=${product.id}" class="btn btn-primary">Edit Produk</a></div></div>`;
+      col.innerHTML = `<div class="card h-100" data-href="produksaya.html?id=${product.id}" tabindex="0" role="link"><img src="${esc(product.gambar_produk || '')}" class="card-img-top" alt="Foto ${esc(product.nama_produk)}"><div class="card-body"><h5 class="card-title">${esc(product.nama_produk)} <small>${esc(statusLabels[product.status_produk] || '')}</small></h5><p class="card-text">${esc(product.deskripsi_produk)}</p><a href="produksaya.html?id=${product.id}" class="btn btn-primary">Detail Produk</a></div></div>`;
       container.appendChild(col);
     });
 

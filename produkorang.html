@@ -117,11 +117,13 @@
 
         .product-hero-img {
             width: 100%;
-            height: 400px;
+            max-height: 620px;
+            height: auto;
             border-radius: 20px;
             background-color: var(--placeholder-bg);
-            border: 1.5px dashed #B5C4BC;
-            object-fit: cover;
+            border: 1.5px solid #B5C4BC;
+            object-fit: contain;
+            object-position: center;
             display: block;
         }
 
@@ -281,7 +283,7 @@
 
         @media (max-width: 576px) {
             .product-hero-img {
-                height: 280px;
+                max-height: 420px;
             }
             .product-detail-title {
                 font-size: 1.9rem;

@@ -111,11 +111,13 @@
 
         .product-hero-img {
             width: 100%;
-            height: 400px;
+            max-height: 420px;
+            height: auto;
             border-radius: 20px;
             background-color: var(--placeholder-bg);
-            border: 1.5px dashed #B5C4BC;
-            object-fit: cover;
+            border: 1.5px solid #B5C4BC;
+            object-fit: contain;
+            object-position: center;
             display: block;
         }
         .owner-link {
@@ -270,7 +272,7 @@
 
         @media (max-width: 576px) {
             .product-hero-img {
-                height: 280px;
+                height: auto;
             }
             .product-detail-title {
                 font-size: 1.9rem;
@@ -439,21 +441,17 @@
     </div>
       
     <div class="mb-3">
-      <img src="" class="product-hero-img" alt="Foto Detail Produk">
+      <img id="productImage" src="" class="product-hero-img" alt="Foto Detail Produk" hidden>
     </div>
 
-    <a href="profilesaya.html" class="text-decoration-none d-inline-flex align-items-center gap-3 owner-link" aria-label="Menuju Akun Anda">
+    <a id="ownerProfileLink" href="profilesaya.html" class="text-decoration-none d-inline-flex align-items-center gap-3 owner-link" aria-label="Menuju Akun Anda">
             <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" fill="currentColor" class="bi bi-person-circle owner-avatar-icon" viewBox="0 0 16 16" aria-hidden="true">
                 <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/>
                 <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1"/>
             </svg>
       <figure class="owner-figure mb-0">
-        <blockquote class="blockquote">
-          <p>Nama Lengkap</p>
-        </blockquote>
-        <figcaption class="blockquote-footer mb-0">
-          Fakultas - Prodi
-        </figcaption>
+        <blockquote class="blockquote"><p id="ownerName">Nama Lengkap</p></blockquote>
+        <figcaption class="blockquote-footer mb-0"><span id="ownerStudy">Fakultas - Prodi</span></figcaption>
       </figure>
     </a>
   </div>
@@ -461,10 +459,10 @@
 
 <main class="py-4">
   <div class="container">
-    <h1 class="product-detail-title">Nama Produk <small class="text-primary fst-italic">Ready</small></h1>
-    <p class="product-detail-desc">Deskripsi Produk</p>
+    <h1 class="product-detail-title"><span id="productName">Nama Produk</span> <small id="productStatus" class="text-primary fst-italic">Ready</small></h1>
+    <p id="productDescription" class="product-detail-desc">Deskripsi Produk</p>
 
-    <a href="edit.html" class="btn btn-primary btn-edit-product">Edit Produk</a>
+    <a id="editProductLink" href="edit.html" class="btn btn-primary btn-edit-product">Edit Produk</a>
   </div>
 </main>
 
@@ -509,6 +507,37 @@
       window.location.href = 'index.html';
     }
   }, true);
+</script>
+<script>
+(async () => {
+  const id = new URLSearchParams(window.location.search).get('id');
+  if (!id) return;
+
+  try {
+    const response = await fetch(`api-product.php?id=${encodeURIComponent(id)}`, { credentials: 'same-origin', headers: { Accept: 'application/json' } });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'Produk gagal dimuat');
+    const product = data.product;
+
+    document.title = `${product.nama_produk} - DanusuProject`;
+    document.getElementById('productName').textContent = product.nama_produk || '';
+    const labels = { ready_stock: 'Ready Stock', pre_order: 'Pre-Order', sold_out: 'Sold Out' };
+    document.getElementById('productStatus').textContent = labels[product.status_produk] || product.status_produk || '';
+    document.getElementById('productDescription').textContent = product.deskripsi_produk || '';
+    document.getElementById('ownerName').textContent = product.nama || '';
+    document.getElementById('ownerStudy').textContent = `${product.fakultas || ''}${product.prodi ? ` - ${product.prodi}` : ''}`;
+    document.getElementById('editProductLink').href = `edit.html?id=${encodeURIComponent(product.id)}`;
+
+    const image = document.getElementById('productImage');
+    if (product.gambar_produk) {
+      image.src = product.gambar_produk;
+      image.alt = `Foto ${product.nama_produk}`;
+      image.hidden = false;
+    }
+  } catch (error) {
+    document.getElementById('productDescription').textContent = error.message;
+  }
+})();
 </script>
 </body>
 </html>
