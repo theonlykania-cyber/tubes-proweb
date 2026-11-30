@@ -8,7 +8,7 @@ if($_POST['password'] !== $_POST['konfirmasi_password']) exit('Konfirmasi passwo
 if(empty($_POST['terms'])) exit('Anda harus menyetujui syarat dan ketentuan.');
 if(strlen($_POST['password']) < 8) exit('Password minimal 8 karakter.');
 $nim=trim($_POST['nim']); $email=trim($_POST['email']);
-$role=($_POST['role']??'')==='penjual'?'penjual':'pembeli';
+$role='penjual';
 $check=$pdo->prepare('SELECT id FROM users WHERE nim=? OR email=? LIMIT 1');
 $check->execute([$nim,$email]);
 if($check->fetch()) exit('NIM atau email sudah terdaftar.');

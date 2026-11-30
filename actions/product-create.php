@@ -3,10 +3,6 @@ require '../config/bootstrap.php';
 if (!me()) redirect('../../login.html?next=tambahkan.html');
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') redirect('../tambahkan.html');
 verify_token();
-if (me()['role'] !== 'penjual') {
-	flash('Hanya penjual yang dapat memasukkan produk', 'error');
-	redirect('../index.html');
-}
 
 try {
 	$name = trim($_POST['nama_produk'] ?? '');

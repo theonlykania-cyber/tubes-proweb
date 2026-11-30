@@ -512,7 +512,7 @@
       document.getElementById('publicProfileName').textContent = profile.nama || 'Pengguna';
       document.getElementById('publicProfileNim').textContent = `NIM ${profile.nim || '-'}`;
       document.getElementById('publicProfileStudy').textContent = `${profile.fakultas || 'Fakultas belum diisi'}${profile.prodi ? ` - ${profile.prodi}` : ''}`;
-      document.getElementById('publicProfileRole').textContent = profile.role === 'penjual' ? 'Penjual' : 'Pembeli';
+      document.getElementById('publicProfileRole').textContent = 'Pengguna DanusuProject';
       status.hidden = true;
 
       if (!products.length) {
