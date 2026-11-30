@@ -27,4 +27,4 @@ try {
 } catch (Throwable $error) {
 	flash($error instanceof PDOException ? 'Pastikan database.sql sudah dijalankan.' : $error->getMessage(), 'error');
 }
-redirect('../my-products.php');
+redirect('../produksaya.html');

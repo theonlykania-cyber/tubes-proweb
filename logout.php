@@ -1,1 +1,1 @@
-<?php require 'config/bootstrap.php';$_SESSION=[];session_destroy();header('Location: index.php');exit;
+<?php require 'config/bootstrap.php'; $_SESSION=[]; session_destroy(); header('Location: index.html'); exit;

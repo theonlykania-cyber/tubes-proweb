@@ -1,7 +1,7 @@
 <?php
 require '../config/bootstrap.php';
 if (!me()) redirect('../../login.html?next=produksaya.html');
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') redirect('../my-products.php');
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') redirect('../produksaya.html');
 verify_token();
 $id = (int) ($_POST['id'] ?? 0);
 
@@ -30,4 +30,4 @@ try {
 } catch (Throwable $error) {
 	flash($error instanceof PDOException ? 'Gagal memperbarui database.' : $error->getMessage(), 'error');
 }
-redirect('../my-products.php');
+redirect('../produksaya.html');
