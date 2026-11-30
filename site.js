@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return `login.html${query}`;
   };
 
-  const authRequest = fetch('danusu_php_backend/auth-status.php', {
+  const authRequest = fetch('auth-status.php', {
     credentials: 'same-origin',
     headers: { Accept: 'application/json' }
   }).then((response) => {
@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const logout = document.createElement('a');
       logout.className = 'site-login site-logout';
-      logout.href = 'danusu_php_backend/actions/logout.php';
+      logout.href = 'logout.php';
       logout.textContent = 'KELUAR';
       navbar.append(logout);
     });
@@ -110,13 +110,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (form.matches('.login-form')) {
-      form.action = 'danusu_php_backend/actions/login.php';
+      form.action = 'actions/login.php';
       const registerLink = document.querySelector('.register-prompt a');
       if (registerLink && destination) {
         registerLink.href = `akun.html?next=${encodeURIComponent(destination)}`;
       }
     } else {
-      form.action = 'danusu_php_backend/actions/register.php';
+      form.action = 'actions/register.php';
       const loginLink = document.querySelector('.register-prompt a');
       if (loginLink && destination) loginLink.href = loginUrl(destination);
     }

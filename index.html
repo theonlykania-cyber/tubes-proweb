@@ -642,7 +642,7 @@
 
             try {
                 if (mode !== "stores") {
-                    const endpoint = `danusu_php_backend/api-products.php${query ? `?q=${encodeURIComponent(query)}` : ""}`;
+                    const endpoint = `api-products.php${query ? `?q=${encodeURIComponent(query)}` : ""}`;
                     const response = await fetch(endpoint, { credentials: "same-origin" });
                     if (!response.ok) throw new Error("Produk tidak dapat dimuat.");
                     const data = await response.json();
@@ -674,7 +674,7 @@
                 }
 
                 if (mode === "stores" || (mode === "all" && query.trim())) {
-                    const endpoint = `danusu_php_backend/api-users.php${query ? `?q=${encodeURIComponent(query)}` : ""}`;
+                    const endpoint = `api-users.php${query ? `?q=${encodeURIComponent(query)}` : ""}`;
                     const response = await fetch(endpoint, { credentials: "same-origin" });
                     if (!response.ok) throw new Error("Akun tidak dapat dimuat.");
                     const data = await response.json();

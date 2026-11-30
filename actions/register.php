@@ -1,17 +1,6 @@
 <?php
-<<<<<<< HEAD:danusu_php_backend/actions/register.php
 require_once __DIR__ . '/../config/bootstrap.php';
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') redirect('../../akun.html');
-=======
-$bootstrap = __DIR__ . '/config/bootstrap.php';
-
-if (!file_exists($bootstrap)) {
-    die('File bootstrap tidak ditemukan: ' . $bootstrap);
-}
-
-require_once $bootstrap;
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') redirect('../akun.html');
->>>>>>> 2b60d3ec485e1a99f48c50cbb2e9195c609e9ad5:actions/register.php
 $required=['nama','email','password','konfirmasi_password','whatsapp','nim','fakultas','prodi','alamat'];
 foreach($required as $k) if(trim($_POST[$k] ?? '')==='') exit("Kolom $k wajib diisi.");
 if(!filter_var($_POST['email'], FILTER_VALIDATE_EMAIL)) exit('Format email tidak valid.');
@@ -38,4 +27,4 @@ $sql='INSERT INTO users (nama,email,password,whatsapp,nim,fakultas,prodi,alamat,
 $pdo->prepare($sql)->execute([trim($_POST['nama']),$email,password_hash($_POST['password'],PASSWORD_DEFAULT),trim($_POST['whatsapp']),$nim,trim($_POST['fakultas']),trim($_POST['prodi']),trim($_POST['alamat']),$ktm,$role]);
 $next=$_POST['next']??'';
 $query=in_array($next,['tambahkan.html','profilesaya.html','produksaya.html','edit.html'],true)?'?next='.rawurlencode($next):'';
-redirect('../../login.html'.$query);
+redirect('../login.html'.$query);
